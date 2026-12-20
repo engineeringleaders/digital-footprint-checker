@@ -1,8 +1,29 @@
-# Digital footprint checker for software developers
+<p align="center">
+  <img src="docs/banner.png" alt="Digital footprint checker by Engineering Leaders Community: what a recruiter sees when they look you up, and what to fix first. For software developers." width="100%">
+</p>
 
-What does a recruiter see when they look you up? This free command-line tool checks your GitHub, your website and your LinkedIn text against 14 simple signals, and tells you what to fix first.
+<p align="center">
+  <a href="https://github.com/engineeringleaders/digital-footprint-checker/actions/workflows/test.yml"><img src="https://github.com/engineeringleaders/digital-footprint-checker/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/node-20%2B-3fb6ff" alt="Node.js 20 or newer">
+  <img src="https://img.shields.io/badge/dependencies-0-5ee0a0" alt="No dependencies">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff73de" alt="MIT licence"></a>
+</p>
 
-No account, no API key, no AI. It runs on your machine, stores nothing and sends nothing to us.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#the-14-signals">The 14 signals</a> ·
+  <a href="#options">Options</a> ·
+  <a href="#the-full-check">The full check</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
+A free command-line tool for software developers. It checks your GitHub, your website and your LinkedIn text against 14 simple signals, and lists what to fix first.
+
+- **Private.** It runs on your machine, stores nothing and sends nothing to us.
+- **No setup.** No account, no API key, no AI.
+- **Readable.** Each rule is a few lines of code in [`checks.mjs`](checks.mjs).
+
+## Quick start
 
 ```bash
 npx github:engineeringleaders/digital-footprint-checker --github your-name --site your-site.dev
@@ -10,46 +31,32 @@ npx github:engineeringleaders/digital-footprint-checker --github your-name --sit
 
 You need [Node.js](https://nodejs.org) 20 or newer.
 
-## What you get
+<p align="center">
+  <img src="docs/example.png" alt="Example output for Jane Doe, an invented developer: 7 of 14 signals are visible, listed by GitHub, website and LinkedIn, then five fixes sorted by the time they take, starting with a real name and a one-line bio on GitHub (5 minutes)." width="820">
+</p>
 
-```text
-3 of 6 signals are visible
+<p align="center"><em>Jane Doe is invented. The output is real.</em></p>
 
-GitHub
-  ✗ Your name and what you do  Jane Doe
-  ✓ A way out to your other pages  jane.dev
-  ✗ A profile README  none
-  ✗ Three projects of your own with a description  1 of 9 own repos described
-  ✓ A project README a stranger can follow  invoice-parser
-  ✓ Work in the last 90 days  last push 12 days ago
+### Add your LinkedIn
 
-Fix first
-  1. Add your real name and one line: role, domain, what you build. (5 min)
-  2. Give three repos one line each: what it does and who it is for. Archive what you would not show. (15 min)
-  3. Create the repo jane/jane with a README: who you are, two projects, how to reach you. (30 min)
-```
-
-Jane is invented.
-
-## Add your LinkedIn
-
-The tool does not read LinkedIn for you. Open your own profile, select all, copy, and save it as a text file:
+The tool does not open LinkedIn. Go to your own profile, select all, copy, and save it as a text file:
 
 ```bash
 npx github:engineeringleaders/digital-footprint-checker --linkedin me.txt --headline "Backend engineer, payments, 3M transactions a day"
 ```
 
-On a Mac you can skip the file: `pbpaste | npx github:engineeringleaders/digital-footprint-checker --linkedin -`
+On a Mac you can skip the file and run `pbpaste | npx github:engineeringleaders/digital-footprint-checker --linkedin -`.
 
 ## The 14 signals
 
-| Where | Signal |
-|---|---|
-| GitHub | Name and bio · a link to your other pages · a profile README · three own projects with a description · one project README over 80 words · a push in the last 90 days |
-| Website | Title and description · your full name as text · links to GitHub and LinkedIn · a preview picture |
-| LinkedIn | A headline that says more than a job title · three results with numbers · 250 words or more · a link to proof outside LinkedIn |
-
-Each rule is a few lines in [`checks.mjs`](checks.mjs). If you think one is wrong, open an issue with an example.
+| GitHub | Website | LinkedIn |
+|---|---|---|
+| Your name and a bio | Page title and description | A headline that says more than a job title |
+| A link to your other pages | Your full name as text | Three results with numbers |
+| A profile README | Links to GitHub and LinkedIn | 250 words or more |
+| Three own projects with a description | A preview picture for sharing | A link to proof outside LinkedIn |
+| One project README over 80 words | | |
+| A push in the last 90 days | | |
 
 ## Options
 
@@ -72,7 +79,13 @@ Use it on your own pages. It is not for screening candidates or colleagues.
 
 ## The full check
 
-This repo is the simple version. [Engineering Profile Strength](https://www.engineeringleaders.io/engineering-profile-strength/?utm_source=community&utm_medium=referral&utm_campaign=footprint-checker&utm_content=readme) is the paid one.
+This tool is the simple version. [Engineering Profile Strength](https://www.engineeringleaders.io/engineering-profile-strength/?utm_source=community&utm_medium=referral&utm_campaign=footprint-checker&utm_content=readme) is the full one: it reads 32 kinds of sources, checks the quotes, scores 10 areas and gives you a plan.
+
+<p align="center">
+  <a href="https://www.engineeringleaders.io/engineering-profile-strength/?utm_source=community&utm_medium=referral&utm_campaign=footprint-checker&utm_content=readme-picture"><img src="docs/full-check.webp" alt="How the full check works: your main profile, code, voice and reputation footprints feed an evidence compiler and a quote checker, ten areas are scored into one multiplier, and the result is an action plan for today, this week, this month and this quarter." width="100%"></a>
+</p>
+
+<p align="center"><em>How the paid check works. This repo does not contain that engine.</em></p>
 
 | | This tool | Full check |
 |---|---|---|
@@ -82,8 +95,8 @@ This repo is the simple version. [Engineering Profile Strength](https://www.engi
 | Result | Signals and a fix list | A score on nine steps, the evidence behind it and a plan up to a quarter |
 | Re-check | Run it again | One within 30 days |
 
-## Contribute
+[See a sample report (PDF)](https://www.engineeringleaders.io/engineering-profile-strength/sample-report.pdf) · [Get your report](https://app.engineeringleaders.io/s/profile-strength?utm_source=community&utm_medium=referral&utm_campaign=footprint-checker&utm_content=readme-report)
 
-`npm test` runs the tests. There are no dependencies, and we'd like to keep it that way. A GitLab check, output in your language or a GitHub Action would each be a good first contribution.
+## Licence
 
-Made by [Engineering Leaders Community](https://www.engineeringleaders.io/), a community of engineering leaders in Central Europe. MIT licence.
+MIT. Made by [Engineering Leaders Community](https://www.engineeringleaders.io/?utm_source=community&utm_medium=referral&utm_campaign=footprint-checker&utm_content=readme-footer), a community of engineering leaders in Central Europe.

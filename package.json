@@ -1,6 +1,6 @@
 {
   "name": "digital-footprint-checker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Free digital footprint checker for software developers: what a recruiter sees on your GitHub, your site and your LinkedIn, and what to fix first.",
   "type": "module",
   "bin": { "digital-footprint-checker": "cli.mjs" },

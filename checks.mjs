@@ -15,10 +15,10 @@ export function githubChecks(gh, now = Date.now()) {
 	const pushed = Math.max(0, ...gh.repos.filter((r) => !r.fork).map((r) => Date.parse(r.pushed_at) || 0));
 	const days = pushed ? Math.floor((now - pushed) / DAY) : null;
 	return [
-		{ id: "gh-name", area: "GitHub", title: "Your name and what you do", ok: Boolean(gh.user.name && gh.user.bio), saw: [gh.user.name, gh.user.bio].filter(Boolean).join(" · ") || "no name, no bio", fix: "Add your real name and one line: role, domain, what you build.", time: "5 min" },
+		{ id: "gh-name", area: "GitHub", title: "Your name and what you do", ok: Boolean(gh.user.name && gh.user.bio), saw: [gh.user.name, gh.user.bio].filter(Boolean).join(" · ") || "no name, no bio", fix: "Add your real name and a one-line bio: role, domain, what you build.", time: "5 min" },
 		{ id: "gh-link", area: "GitHub", title: "A way out to your other pages", ok: Boolean(gh.user.blog), saw: gh.user.blog || "no link", fix: "Put your site or your LinkedIn in the website field.", time: "2 min" },
-		{ id: "gh-readme", area: "GitHub", title: "A profile README", ok: Boolean(gh.profileReadme && words(gh.profileReadme) >= 20), saw: gh.profileReadme ? `${words(gh.profileReadme)} words` : "none", fix: `Create the repo ${gh.user.login}/${gh.user.login} with a README: who you are, two projects, how to reach you.`, time: "30 min" },
-		{ id: "gh-repos", area: "GitHub", title: "Three projects of your own with a description", ok: described.length >= 3, saw: `${described.length} of ${own.length} own repos described`, fix: "Give three repos one line each: what it does and who it is for. Archive what you would not show.", time: "15 min" },
+		{ id: "gh-readme", area: "GitHub", title: "A profile README", ok: Boolean(gh.profileReadme && words(gh.profileReadme) >= 20), saw: gh.profileReadme ? `${words(gh.profileReadme)} words` : "none", fix: `Create the repo ${gh.user.login}/${gh.user.login} with a README: who you are, two projects, a contact.`, time: "30 min" },
+		{ id: "gh-repos", area: "GitHub", title: "Three projects of your own with a description", ok: described.length >= 3, saw: `${described.length} of ${own.length} own repos described`, fix: "Describe three repos in one line each, and archive what you would not show.", time: "15 min" },
 		{ id: "gh-docs", area: "GitHub", title: "A project README a stranger can follow", ok: good.length > 0, saw: good.length ? good.map(([n]) => n).join(", ") : "no README over 80 words in your top repos", fix: "Pick your best repo. Write what it does, how to run it, and one picture or example.", time: "1 h" },
 		{ id: "gh-fresh", area: "GitHub", title: "Work in the last 90 days", ok: days !== null && days <= 90, saw: days === null ? "no public pushes" : `last push ${days} days ago`, fix: "Push one small improvement to a repo you would show.", time: "1 h" },
 	];
@@ -38,7 +38,7 @@ export function siteChecks(site, person = {}) {
 	return [
 		{ id: "site-title", area: "Website", title: "A search result that says who you are", ok: Boolean(title && meta("description")), saw: title ? `title: ${title.slice(0, 70)}${meta("description") ? "" : ", no description"}` : "no title", fix: "Set the page title to your name and role, and write a meta description of one sentence.", time: "10 min" },
 		{ id: "site-name", area: "Website", title: "Your name on the first page", ok: last ? fold(`${title} ${text}`).includes(last) : null, saw: last ? (fold(`${title} ${text}`).includes(last) ? "found" : `"${person.name}" is not there`) : "no name to look for (add --name)", fix: "Write your full name as text, the same way as on LinkedIn.", time: "5 min" },
-		{ id: "site-links", area: "Website", title: "Links to your GitHub and your LinkedIn", ok: has.github && has.linkedin, saw: Object.entries(has).filter(([, v]) => v).map(([k]) => k).join(", ") || "neither", fix: "Link both. It shows a reader that the three pages belong to one person.", time: "5 min" },
+		{ id: "site-links", area: "Website", title: "Links to your GitHub and your LinkedIn", ok: has.github && has.linkedin, saw: Object.entries(has).filter(([, v]) => v).map(([k]) => k).join(", ") || "neither", fix: "Link your GitHub and your LinkedIn from the first page.", time: "5 min" },
 		{ id: "site-card", area: "Website", title: "A preview picture when someone shares it", ok: Boolean(meta("og:image")), saw: meta("og:image") ? "found" : "no og:image", fix: "Add an og:image, 1200 by 630 pixels.", time: "30 min" },
 	];
 }
@@ -49,11 +49,12 @@ export function linkedinChecks(text, headline = "") {
 	const unique = [...new Set(numbers)];
 	const bare = /^[\p{L}\s./-]+(?:\s(?:at|@|v|ve)\s[\p{L}\p{N}\s.&-]+)?$/u;
 	const h = headline.trim();
+	const proof = /github\.com|https?:\/\/(?!\S*linkedin\.com)|\b[\w-]+\.(?:dev|io|com|me|cz|sk|pl)\b/i.test(text.replace(/\S*linkedin\.com\S*/gi, ""));
 	return [
-		{ id: "li-headline", area: "LinkedIn", title: "A headline that says more than a job title", ok: h ? words(h) >= 5 && !bare.test(h) : null, saw: h || "not given (add --headline)", fix: "Role, domain, and one fact: \"Backend engineer, payments, 3M transactions a day\".", time: "20 min" },
+		{ id: "li-headline", area: "LinkedIn", title: "A headline that says more than a job title", ok: h ? words(h) >= 5 && !bare.test(h) : null, saw: h || "not given (add --headline)", fix: "Rewrite the headline: \"Backend engineer, payments, 3M transactions a day\".", time: "20 min" },
 		{ id: "li-numbers", area: "LinkedIn", title: "Results with numbers", ok: unique.length >= 3, saw: unique.length ? unique.slice(0, 5).join(", ") : "no numbers with a unit", fix: "Add one number to each of your last two roles: speed, money, users, team size.", time: "45 min" },
 		{ id: "li-length", area: "LinkedIn", title: "Enough text to understand your work", ok: words(text) >= 250, saw: `${words(text)} words`, fix: "Write an About of 80 words or more, and three lines for each of your last two roles.", time: "1 h" },
-		{ id: "li-links", area: "LinkedIn", title: "A link to proof", ok: /github\.com|https?:\/\/(?!\S*linkedin\.com)|\b[\w-]+\.(?:dev|io|com|me|cz|sk|pl)\b/i.test(text.replace(/\S*linkedin\.com\S*/gi, "")), saw: "looked for a link outside LinkedIn", fix: "Add your GitHub or your site to the contact info and to Featured.", time: "5 min" },
+		{ id: "li-links", area: "LinkedIn", title: "A link to proof", ok: proof, saw: proof ? "found" : "no link outside LinkedIn", fix: "Add your GitHub or your site to the contact info and to Featured.", time: "5 min" },
 	];
 }
 

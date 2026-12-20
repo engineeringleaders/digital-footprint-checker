@@ -71,7 +71,7 @@ export function render(checks, color) {
 		for (const x of checks.filter((y) => y.area === area)) out.push(`  ${x.ok === null ? c(2, "-") : x.ok ? c(32, "✓") : c(31, "✗")} ${x.title}  ${c(2, x.saw.replace(/\s+/g, " ").slice(0, 90))}`);
 		out.push("");
 	}
-	if (s.fixes.length) out.push(c(1, "Fix first"), ...s.fixes.slice(0, 5).map((f, i) => `  ${i + 1}. ${f.fix} ${c(2, `(${f.time})`)}`), "");
+	if (s.fixes.length) out.push(c(1, "Fix first"), ...s.fixes.slice(0, 5).map((f, i) => `  ${i + 1}. ${f.area}: ${f.fix} ${c(2, `(${f.time})`)}`), "");
 	out.push(c(2, "A signal is there or not. This says nothing about how good you are at your job."), c(2, `The full check also reads talks, podcasts, articles and 41 sites: ${FULL}`), "");
 	return out.join("\n");
 }

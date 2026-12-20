@@ -1,0 +1,11 @@
+name: A check is wrong
+description: The tool says yes or no, and you disagree
+body:
+  - type: input
+    id: check
+    attributes: { label: Which check?, placeholder: "Three projects of your own with a description" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What did it say, and what is true?, description: "Leave out private details. An invented example is fine." }
+    validations: { required: true }
