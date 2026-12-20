@@ -1,0 +1,15 @@
+{
+  "name": "digital-footprint-checker",
+  "version": "0.1.0",
+  "description": "Free digital footprint checker for software developers: what a recruiter sees on your GitHub, your site and your LinkedIn, and what to fix first.",
+  "type": "module",
+  "bin": { "digital-footprint-checker": "cli.mjs" },
+  "files": ["cli.mjs", "checks.mjs"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "repository": { "type": "git", "url": "git+https://github.com/engineeringleaders/digital-footprint-checker.git" },
+  "homepage": "https://www.engineeringleaders.io/engineering-profile-strength/",
+  "keywords": ["digital-footprint", "github-profile", "linkedin", "developer-profile", "career", "cli"],
+  "author": "Engineering Leaders Community",
+  "license": "MIT"
+}
